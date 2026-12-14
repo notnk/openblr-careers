@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>OpenBLR · Bengaluru & Kochi</title>
+  <link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="#jobs"
+      ><svg
+        width="31"
+        height="31"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="#009c69"
+        stroke-width="3"
+      >
+        <circle cx="11" cy="21" r="8" />
+        <path d="M16 16L29 3M19 3H29V13" /></svg
+      >openblr</a
+    >
+    <nav>
+      <a href="#agent">✧　My Agent</a><a href="#jobs">▣　Jobs</a
+      ><a href="#applied">▤　Applications</a><a href="#tracker">◫　Tracker</a>
+      <hr />
+      <a href="#profile">♙　Profile</a
+      ><a href="#integrations">⚭　Integrations</a>
+    </nav>
+    <nav class="bottom">
+      <a href="#saved">♡　Saved jobs</a><a href="#passed">⊘　Passed jobs</a>
+      <hr />
+      <a href="#profile" id="user">My profile</a>
+    </nav>
+  </aside>
+  <header>
+    <button id="menu" aria-label="Toggle sidebar">◧</button
+    ><span id="crumb">Jobs for you</span>
+    <div id="numbers"></div>
+  </header>
+  <section id="hero" hidden></section>
+  <main>
+    <center>
+      <label id="eyebrow"></label>
+      <h2 id="heading"></h2>
+      <div id="helper"></div>
+    </center>
+    <div class="fit" hidden id="cloud"></div>
+    <div id="filters">
+      <label>FILTERS</label><a href="#profile" id="targets">Preferences</a
+      ><select id="city" aria-label="Location">
+        <option value="">Both cities</option>
+        <option>Bengaluru</option>
+        <option>Kochi</option></select
+      ><input
+        type="search"
+        id="q"
+        placeholder="Search roles, companies or skills"
+        aria-label="Search"
+      /><select id="company" aria-label="Company">
+        <option value="">All companies</option></select
+      ><select hidden id="category" aria-label="Category"></select
+      ><span class="tag">Last 72 hours</span
+      ><input
+        id="omit"
+        placeholder="Exclude — job titles"
+        aria-label="Exclude titles"
+      /><button id="reset">Clear</button>
+    </div>
+    <div id="summary"></div>
+    <div id="results"></div>
+    <button id="more">Show more ↓</button>
+  </main>
+  <div id="workspace" hidden></div>
+  <footer>
+    <small id="stats"></small><button id="exportBtn">Export tracker</button>
+  </footer>
+  <dialog id="detail">
+    <div id="actions"></div>
+    <h2 id="role"></h2>
+    <div id="meta"></div>
+    <p id="description"></p>
+  </dialog>
+  <script src="jobs.js"></script>
+  <script src="app.js"></script>
+</html>

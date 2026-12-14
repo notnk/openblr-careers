@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.env*
+private/
+feeds/indexed.json
+feeds/jobs.*
+/jobs.js
+approved.json
+forms.json
+history.bin
+*.pdf
+*.pem
+*.key
+*.log
+*.zip

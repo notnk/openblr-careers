@@ -1,0 +1,19 @@
+{
+  "name": "vercel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "setup": "node scripts/setup.cjs",
+    "test": "node --check app.js && node --check api/agent.js && node --check feeds/refresh.mjs && node --check feeds/sources.mjs && node --check feeds/portals.mjs && node --check scripts/publish-feed.cjs && node --check scripts/targets.cjs",
+    "refresh": "node feeds/refresh.mjs",
+    "publish-feed": "node scripts/publish-feed.cjs && node scripts/targets.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "nodemailer": "^10.6.7"
+  },
+  "private": true
+}
