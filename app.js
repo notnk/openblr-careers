@@ -67,8 +67,20 @@ $("stats").textContent =
   " openings at " +
   companies.length +
   " companies · Direct applications, no daily limit";
+function original(j) {
+  return (
+    '<a class="original" href="' +
+    esc(j.posting || j.u) +
+    '" target="_blank" rel="noopener noreferrer" aria-label="Original posting for ' +
+    esc(j.t) +
+    " at " +
+    esc(j.c) +
+    ' (opens in new tab)">Original posting <span aria-hidden="true">↗</span></a>'
+  );
+}
 function controls(j) {
   return (
+    original(j) +
     '<button data-op="save">' +
     (state[j.id]?.save ? "★ Saved" : "☆ Save") +
     '</button><button data-op="done">' +
@@ -374,7 +386,7 @@ function historyPanel(values) {
     ) +
     '</div><a target=_blank rel=noopener href="' +
     esc(r.url) +
-    '">View job ↗</a></div>';
+    '">Original posting ↗</a></div>';
   panel.innerHTML =
     "<h2>Applications</h2><p>" +
     esc(
@@ -706,7 +718,9 @@ function render() {
               "</span>") +
           "</div><small>" +
           esc(channel) +
-          "</small><div class=line><button data-op=save>" +
+          "</small>" +
+          original(j) +
+          "<div class=line><button data-op=save>" +
           (saved ? "★ Saved" : "♡ Save") +
           "</button><button data-op=pass>" +
           (state[j.id]?.pass ? "Restore" : "Pass") +
